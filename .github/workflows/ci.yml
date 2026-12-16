@@ -1,0 +1,9 @@
+name: my-first-pipeline
+on: push
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello from the cloud!"
+      - run: date
