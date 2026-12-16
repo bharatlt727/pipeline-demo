@@ -11,3 +11,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: pytest
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pipeline-demo .
+      - run: docker run pipeline-demo
